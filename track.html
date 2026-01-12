@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Track Shipment - CourierX</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body class="bg-slate-950 text-slate-50 min-h-screen flex flex-col">
+  <header class="h-16 border-b border-slate-800 flex items-center justify-between px-5 bg-slate-950/80 backdrop-blur-xl">
+    <div class="flex items-center gap-3">
+      <a href="index.html" class="w-8 h-8 rounded-2xl bg-gradient-to-tr from-emerald-400 to-cyan-500 flex items-center justify-center shadow-[0_0_20px_rgba(45,212,191,0.7)] text-slate-950 font-black text-lg">CX</a>
+      <div>
+        <p class="text-xs text-slate-400">Customer action</p>
+        <h1 class="text-sm font-semibold">Track existing shipment</h1>
+      </div>
+    </div>
+    <a href="dashboard/user.html" class="text-[11px] text-slate-400 hover:text-emerald-400">Back to customer dashboard</a>
+  </header>
+
+  <main class="flex-1 p-5 text-xs">
+    <section class="grid gap-6 lg:grid-cols-3">
+      <div class="feature-card lg:col-span-1">
+        <h2 class="feature-title mb-2">Enter tracking ID</h2>
+        <input id="track-id" type="text" class="form-input mb-2" placeholder="e.g. CX-784201" />
+        <button id="track-search" type="button" class="btn-primary w-full text-xs">Track now</button>
+        <p id="track-status" class="text-[11px] text-slate-400 mt-3">Status will appear here for demo IDs like CX-784201.</p>
+      </div>
+
+      <div class="lg:col-span-2 feature-card">
+        <h2 class="feature-title mb-2">Route preview (static)</h2>
+        <div class="relative h-64 rounded-2xl bg-gradient-to-br from-slate-900 via-slate-950 to-slate-900 border border-slate-700 overflow-hidden">
+          <div class="absolute inset-x-10 top-1/2 -translate-y-1/2 h-1 bg-gradient-to-r from-slate-600 via-slate-300 to-slate-600 road-line"></div>
+          <div id="track-truck" class="absolute left-10 top-1/2 -translate-y-1/2 flex items-center gap-2">
+            <div class="w-10 h-6 rounded-xl bg-gradient-to-tr from-emerald-400 to-cyan-500 shadow-[0_0_20px_rgba(45,212,191,0.8)] flex items-center justify-center">
+              <span class="text-slate-950 text-[10px] font-bold">CX</span>
+            </div>
+            <div class="w-5 h-3 rounded bg-slate-700"></div>
+          </div>
+          <div class="absolute inset-x-10 top-6 flex justify-between text-[10px] text-slate-400">
+            <span>Pickup</span>
+            <span>Hub</span>
+            <span>Destination</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const demoStatuses = {
+        "CX-784201": "In transit • Reached central hub.",
+        "CX-784180": "Delivered • Signed at 10:00 AM.",
+        "CX-784155": "Out for delivery • Vehicle en route.",
+      };
+
+      let bookings = [];
+      try {
+        const raw = localStorage.getItem("cx_bookings");
+        bookings = raw ? JSON.parse(raw) : [];
+      } catch {
+        bookings = [];
+      }
+
+      const input = document.getElementById("track-id");
+      const btn = document.getElementById("track-search");
+      const statusOut = document.getElementById("track-status");
+      const truck = document.getElementById("track-truck");
+
+      function animateTruck() {
+        if (!truck) return;
+        truck.style.transition = "transform 2s ease-in-out";
+        truck.style.transform = "translateY(-50%) translateX(220px)";
+        setTimeout(() => {
+          truck.style.transition = "transform 2s ease-in-out";
+          truck.style.transform = "translateY(-50%) translateX(0)";
+        }, 2200);
+      }
+
+      if (btn && input && statusOut) {
+        btn.addEventListener("click", () => {
+          const id = input.value.trim();
+
+          const booking = bookings.find((b) => b.id === id);
+          if (booking) {
+            statusOut.textContent = `Booked • From ${booking.from || "-"} to ${
+              booking.to || "-"
+            } • Estimated price ₹${(booking.price || 0).toLocaleString("en-IN")}.`;
+            animateTruck();
+            return;
+          }
+
+          const status = demoStatuses[id];
+          if (status) {
+            statusOut.textContent = status;
+            animateTruck();
+          } else {
+            statusOut.textContent = "Unknown tracking ID. Use a demo ID like CX-784201 or a tracking ID you received after booking.";
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CourierX Admin Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/animations.css" />
+</head>
+<body class="bg-slate-950 text-slate-50 min-h-screen flex">
+  <!-- Sidebar -->
+  <aside class="w-60 lg:w-64 border-r border-slate-800 bg-slate-950/80 backdrop-blur-xl flex flex-col">
+    <div class="h-16 flex items-center px-5 border-b border-slate-800/80">
+      <div class="w-9 h-9 rounded-2xl bg-gradient-to-tr from-emerald-400 to-cyan-500 flex items-center justify-center shadow-[0_0_20px_rgba(45,212,191,0.7)]">
+        <span class="text-xl font-black text-slate-950">CX</span>
+      </div>
+      <div class="ml-3">
+        <p class="text-xs text-slate-300">Admin Console</p>
+        <p class="text-[11px] text-emerald-400 font-semibold">Supervising network</p>
+      </div>
+    </div>
+    <nav class="flex-1 py-4 text-xs text-slate-300">
+      <a class="flex items-center gap-2 px-5 py-2 bg-slate-900 text-emerald-400 border-l-2 border-emerald-400"
+         href="#" data-admin-section="overview">
+        <span>Overview</span>
+      </a>
+      <a class="flex items-center gap-2 px-5 py-2 hover:bg-slate-900/70" href="#" data-admin-section="shipments">
+        <span>Shipments</span>
+      </a>
+      <a class="flex items-center gap-2 px-5 py-2 hover:bg-slate-900/70" href="#" data-admin-section="couriers">
+        <span>Couriers</span>
+      </a>
+      <a class="flex items-center gap-2 px-5 py-2 hover:bg-slate-900/70" href="#" data-admin-section="warehouses">
+        <span>Warehouses</span>
+      </a>
+      <a class="flex items-center gap-2 px-5 py-2 hover:bg-slate-900/70" href="#" data-admin-section="analytics">
+        <span>Analytics</span>
+      </a>
+    </nav>
+    <div class="p-4 border-t border-slate-800 text-[11px] text-slate-400">
+      <p>Logged in as</p>
+      <p class="text-slate-100 font-semibold">admin.demo@courierx.com</p>
+      <a href="../login.html" class="mt-2 inline-flex text-rose-400 hover:text-rose-300">Logout</a>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="flex-1 flex flex-col min-h-screen">
+    <header class="h-16 border-b border-slate-800 flex items-center justify-between px-5">
+      <div>
+        <p class="text-xs text-slate-400">Admin • Global view</p>
+        <h1 class="text-lg font-semibold">Network performance overview</h1>
+      </div>
+      <div class="flex items-center gap-3 text-[11px]">
+        <span class="px-2 py-1 rounded-full border border-emerald-400/60 text-emerald-400">Live</span>
+        <a href="../index.html" class="text-slate-400 hover:text-emerald-400">Back to landing</a>
+      </div>
+    </header>
+
+    <section class="flex-1 p-5 space-y-5">
+      <!-- Overview panel -->
+      <div data-admin-panel="overview">
+        <!-- KPI cards -->
+        <div class="grid gap-4 md:grid-cols-4 text-xs">
+          <div class="feature-card">
+            <p class="text-slate-400">Active shipments</p>
+            <p class="text-2xl font-semibold">328</p>
+            <p class="text-[10px] text-emerald-400 mt-1">+12% vs yesterday</p>
+          </div>
+          <div class="feature-card">
+            <p class="text-slate-400">On‑time deliveries</p>
+            <p class="text-2xl font-semibold">99.1%</p>
+            <p class="text-[10px] text-emerald-400 mt-1">SLA target 97%</p>
+          </div>
+          <div class="feature-card">
+            <p class="text-slate-400">Delayed shipments</p>
+            <p class="text-2xl font-semibold text-amber-300">7</p>
+            <p class="text-[10px] text-amber-400 mt-1">Flagged for review</p>
+          </div>
+          <div class="feature-card">
+            <p class="text-slate-400">Active couriers</p>
+            <p class="text-2xl font-semibold">64</p>
+            <p class="text-[10px] text-sky-400 mt-1">12 idle near hubs</p>
+          </div>
+        </div>
+
+        <!-- Tables / panels -->
+        <div class="grid gap-4 lg:grid-cols-3 text-xs mt-5">
+          <section class="lg:col-span-2 feature-card">
+            <h2 class="feature-title mb-2">Critical lanes</h2>
+            <table class="w-full text-[11px] text-slate-300">
+              <thead class="text-slate-500">
+                <tr>
+                  <th class="text-left py-1">Route</th>
+                  <th class="text-left py-1">Loads</th>
+                  <th class="text-left py-1">On‑time</th>
+                  <th class="text-left py-1">Status</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800">
+                <tr>
+                  <td class="py-1">Mumbai → Delhi</td>
+                  <td>42</td>
+                  <td>96%</td>
+                  <td class="text-emerald-400">Stable</td>
+                </tr>
+                <tr>
+                  <td class="py-1">Bengaluru → Hyderabad</td>
+                  <td>27</td>
+                  <td>92%</td>
+                  <td class="text-amber-300">Watch</td>
+                </tr>
+                <tr>
+                  <td class="py-1">Chennai → Kolkata</td>
+                  <td>18</td>
+                  <td>88%</td>
+                  <td class="text-rose-300">At risk</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+                <th class="text-left py-1">On‑time</th>
+                <th class="text-left py-1">Status</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800">
+              <tr>
+                <td class="py-1">Mumbai → Delhi</td>
+                <td>42</td>
+                <td>96%</td>
+                <td class="text-emerald-400">Stable</td>
+              </tr>
+              <tr>
+                <td class="py-1">Bengaluru → Hyderabad</td>
+                <td>27</td>
+                <td>92%</td>
+                <td class="text-amber-300">Watch</td>
+              </tr>
+              <tr>
+                <td class="py-1">Chennai → Kolkata</td>
+                <td>18</td>
+                <td>88%</td>
+                <td class="text-rose-300">At risk</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="feature-card">
+          <h2 class="feature-title mb-2">Alerts</h2>
+          <ul class="space-y-2 text-[11px]">
+            <li><span class="text-amber-300">•</span> 3 shipments delayed due to weather in North region.</li>
+            <li><span class="text-rose-300">•</span> 1 hub reporting capacity at 95% in Mumbai.</li>
+            <li><span class="text-sky-300">•</span> New courier partner onboarded in Pune.</li>
+          </ul>
+        </section>
+      </div>
+
+      <!-- Shipments panel -->
+      <div data-admin-panel="shipments" style="display:none" class="space-y-4 text-xs">
+        <div class="feature-card">
+          <h2 class="feature-title mb-2">All shipments (sample)</h2>
+          <table class="w-full text-[11px] text-slate-300">
+            <thead class="text-slate-500">
+              <tr>
+                <th class="text-left py-1">Tracking ID</th>
+                <th class="text-left py-1">Customer</th>
+                <th class="text-left py-1">Route</th>
+                <th class="text-left py-1">Status</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800">
+              <tr>
+                <td class="py-1">CX-784201</td>
+                <td>Orbit Labs</td>
+                <td>Mumbai → Delhi</td>
+                <td class="text-emerald-400">In transit</td>
+              </tr>
+              <tr>
+                <td class="py-1">CX-784180</td>
+                <td>Nimbus Corp</td>
+                <td>Bengaluru → Pune</td>
+                <td class="text-emerald-400">Delivered</td>
+              </tr>
+              <tr>
+                <td class="py-1">CX-784155</td>
+                <td>Nova Retail</td>
+                <td>Chennai → Hyderabad</td>
+                <td class="text-sky-400">Out for delivery</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Couriers panel -->
+      <div data-admin-panel="couriers" style="display:none" class="space-y-4 text-xs">
+        <div class="feature-card">
+          <h2 class="feature-title mb-2">Courier roster (sample)</h2>
+          <ul class="space-y-2 text-[11px]">
+            <li><span class="text-emerald-400">•</span> Rahul Sharma – Van 12 – Currently on Mumbai → Pune lane.</li>
+            <li><span class="text-emerald-400">•</span> Priya Nair – Bike 07 – Express intra-city deliveries (Bengaluru).</li>
+            <li><span class="text-emerald-400">•</span> Ahmed Khan – Truck 21 – Long-haul south region.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Warehouses panel -->
+      <div data-admin-panel="warehouses" style="display:none" class="space-y-4 text-xs">
+        <div class="feature-card">
+          <h2 class="feature-title mb-2">Warehouses (sample)</h2>
+          <table class="w-full text-[11px] text-slate-300">
+            <thead class="text-slate-500">
+              <tr>
+                <th class="text-left py-1">Location</th>
+                <th class="text-left py-1">Capacity</th>
+                <th class="text-left py-1">Utilization</th>
+                <th class="text-left py-1">Status</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800">
+              <tr>
+                <td class="py-1">Mumbai Central Hub</td>
+                <td>10,000</td>
+                <td>76%</td>
+                <td class="text-emerald-400">Healthy</td>
+              </tr>
+              <tr>
+                <td class="py-1">Delhi North Hub</td>
+                <td>8,000</td>
+                <td>89%</td>
+                <td class="text-amber-300">High</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Analytics panel -->
+      <div data-admin-panel="analytics" style="display:none" class="space-y-4 text-xs">
+        <div class="feature-card">
+          <h2 class="feature-title mb-2">Analytics (static demo)</h2>
+          <p class="text-[11px] text-slate-400 mb-2">This section would host animated charts (Chart.js) for SLA, lanes and utilization. For now, imagine a bar chart and line chart here.</p>
+          <div class="h-40 rounded-2xl border border-dashed border-slate-700 flex items-center justify-center text-[11px] text-slate-500">Animated charts placeholder</div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="../js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book Shipment - CourierX</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body class="bg-slate-950 text-slate-50 min-h-screen flex flex-col">
+  <header class="h-16 border-b border-slate-800 flex items-center justify-between px-5 bg-slate-950/80 backdrop-blur-xl">
+    <div class="flex items-center gap-3">
+      <a href="index.html" class="w-8 h-8 rounded-2xl bg-gradient-to-tr from-emerald-400 to-cyan-500 flex items-center justify-center shadow-[0_0_20px_rgba(45,212,191,0.7)] text-slate-950 font-black text-lg">CX</a>
+      <div>
+        <p class="text-xs text-slate-400">Customer action</p>
+        <h1 class="text-sm font-semibold">Book new shipment</h1>
+      </div>
+    </div>
+    <a href="dashboard/user.html" class="text-[11px] text-slate-400 hover:text-emerald-400">Back to customer dashboard</a>
+  </header>
+
+  <main class="flex-1 p-5 flex justify-center items-start text-xs">
+    <div class="auth-card w-full max-w-xl mt-6">
+      <div class="auth-face" style="position:relative; transform:none;">
+        <h2 class="text-lg font-semibold mb-4">Shipment details (demo)</h2>
+        <form class="space-y-3">
+          <div class="grid md:grid-cols-2 gap-3">
+            <div>
+              <label class="form-label">Pickup address</label>
+              <input id="book-from" type="text" class="form-input" placeholder="From" />
+            </div>
+            <div>
+              <label class="form-label">Delivery address</label>
+              <input id="book-to" type="text" class="form-input" placeholder="To" />
+            </div>
+          </div>
+          <div class="grid md:grid-cols-3 gap-3">
+            <div>
+              <label class="form-label">Weight (kg)</label>
+              <input id="book-weight" type="number" class="form-input" placeholder="2" />
+            </div>
+            <div>
+              <label class="form-label">Distance (km)</label>
+              <input id="book-distance" type="number" class="form-input" placeholder="50" />
+            </div>
+            <div>
+              <label class="form-label">Speed</label>
+              <select id="book-speed" class="form-input">
+                <option value="standard">Standard</option>
+                <option value="express">Express</option>
+              </select>
+            </div>
+          </div>
+          <div class="flex items-center justify-between mt-2 text-[11px] text-slate-400">
+            <span id="price-output">Estimated price will appear here.</span>
+            <button id="price-btn" type="button" class="btn-outline">Estimate price</button>
+          </div>
+          <button type="button" class="btn-primary w-full mt-3" id="book-submit">Confirm booking (demo)</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/booking.js"></script>
+</body>
+</html>

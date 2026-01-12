@@ -1,0 +1,22 @@
+#loader-animation {
+  /* Placeholder square; Lottie or SVG can replace this later */
+  border-radius: 1.5rem;
+  background: conic-gradient(from 180deg, #22c55e, #06b6d4, #3b82f6, #22c55e);
+  -webkit-mask: radial-gradient(circle at center, transparent 60%, black 61%);
+  mask: radial-gradient(circle at center, transparent 60%, black 61%);
+  animation: spin 1.6s linear infinite;
+}
+
+.road-line {
+  animation: road-scroll 1.4s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes road-scroll {
+  from { background-position-x: 0; }
+  to { background-position-x: -40px; }
+}

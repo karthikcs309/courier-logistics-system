@@ -1,0 +1,239 @@
+:root {
+  color-scheme: dark;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+}
+
+.nav-link {
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: rgb(148 163 184);
+  transition: color 150ms ease-out;
+}
+
+.nav-link:hover {
+  color: rgb(52 211 153);
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background-image: linear-gradient(to right, #22c55e, #06b6d4);
+  color: #020617;
+  box-shadow: 0 0 25px rgba(45, 212, 191, 0.8);
+  transition: all 150ms ease-out;
+}
+
+.btn-primary:hover {
+  filter: brightness(1.1);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border: 1px solid rgb(71 85 105);
+  color: rgb(248 250 252);
+  background: transparent;
+  transition: all 150ms ease-out;
+}
+
+.btn-outline:hover {
+  border-color: rgb(52 211 153);
+  color: rgb(52 211 153);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.375rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  border: 1px solid transparent;
+  color: rgb(203 213 225);
+  background: transparent;
+  transition: all 150ms ease-out;
+}
+
+.btn-ghost:hover {
+  border-color: rgb(71 85 105);
+  background-color: rgba(15, 23, 42, 0.8);
+}
+
+.glass-panel {
+  backdrop-filter: blur(22px);
+  background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.12), transparent 55%),
+              radial-gradient(circle at bottom right, rgba(129, 140, 248, 0.12), transparent 55%),
+              rgba(15, 23, 42, 0.9);
+}
+
+.feature-card {
+  border-radius: 1.5rem;
+  border: 1px solid rgba(30, 41, 59, 0.8);
+  background-color: rgba(15, 23, 42, 0.7);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  color: rgb(203 213 225);
+  transition: all 150ms ease-out;
+}
+
+.feature-card:hover {
+  transform: translateY(-0.25rem);
+  border-color: rgba(52, 211, 153, 0.6);
+  box-shadow: 0 0 40px rgba(45, 212, 191, 0.25);
+}
+
+.feature-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: rgb(248 250 252);
+}
+
+.feature-text {
+  font-size: 0.75rem;
+  color: rgb(148 163 184);
+}
+
+.step-card {
+  position: relative;
+  border-radius: 1.5rem;
+  border: 1px solid rgba(30, 41, 59, 0.8);
+  background-color: rgba(2, 6, 23, 0.8);
+  padding: 1rem;
+  overflow: hidden;
+}
+
+.step-index {
+  font-size: 0.625rem;
+  font-weight: 600;
+  color: rgb(52 211 153);
+}
+
+.step-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: rgb(248 250 252);
+  margin-bottom: 0.25rem;
+}
+
+.step-text {
+  font-size: 0.6875rem;
+  color: rgb(148 163 184);
+}
+
+.step-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top left, rgba(52, 211, 153, 0.16), transparent 55%);
+  opacity: 0;
+  transition: opacity 0.25s ease-out;
+}
+
+.step-card:hover::after {
+  opacity: 1;
+}
+
+/* Login page */
+
+.login-bg {
+  background: radial-gradient(circle at top left, rgba(45, 212, 191, 0.2), transparent 55%),
+              radial-gradient(circle at bottom right, rgba(59, 130, 246, 0.2), transparent 55%),
+              linear-gradient(to bottom right, #020617, #020617);
+  filter: blur(2px);
+}
+
+.auth-card {
+  perspective: 1600px;
+}
+
+.auth-card-inner {
+  position: relative;
+  width: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.auth-card-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.auth-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 1.5rem;
+  border: 1px solid rgba(51, 65, 85, 0.9);
+  background: radial-gradient(circle at top left, rgba(45, 212, 191, 0.18), transparent 60%),
+              radial-gradient(circle at bottom right, rgba(56, 189, 248, 0.12), transparent 60%),
+              rgba(15, 23, 42, 0.98);
+  padding: 1.5rem;
+  box-shadow: 0 0 50px rgba(15, 23, 42, 0.9);
+  backface-visibility: hidden;
+}
+
+.auth-face-back {
+  transform: rotateY(180deg);
+}
+
+.form-label {
+  display: block;
+  font-size: 0.6875rem;
+  color: rgb(203 213 225);
+  margin-bottom: 0.25rem;
+}
+
+.form-input {
+  width: 100%;
+  border-radius: 0.75rem;
+  background-color: rgba(2, 6, 23, 0.8);
+  border: 1px solid rgb(51 65 85);
+  padding: 0.5rem 0.75rem;
+  font-size: 0.75rem;
+  color: rgb(248 250 252);
+}
+
+.form-input::placeholder {
+  color: rgb(100 116 139);
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: rgb(52 211 153);
+  box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.6);
+}
+
+.role-pill {
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  border: 1px solid rgb(51 65 85);
+  font-size: 0.6875rem;
+  color: rgb(203 213 225);
+  background-color: rgba(15, 23, 42, 0.6);
+  transition: all 150ms ease-out;
+}
+
+.role-pill:hover {
+  border-color: rgba(52, 211, 153, 0.8);
+  color: rgb(52 211 153);
+}
+
+.role-pill-active {
+  border-color: rgb(52 211 153);
+  color: rgb(52 211 153);
+  background-color: rgb(15 23 42);
+}
